@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -23,6 +23,10 @@ import {
 import { WhatsAppIcon } from './Icons';
 import { PageHero, SectionEyebrow } from './PagePrimitives';
 import { SpotlightSurface } from './MotionPrimitives';
+import {
+  DynamicVisualScene,
+  DynamicVisualStage,
+} from './DynamicVisualStage';
 
 interface ContactPageProps {
   onOpenWhatsApp: (preset?: string) => void;
@@ -46,6 +50,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     useState<EmailDeliveryStatus | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [focusedSceneId, setFocusedSceneId] = useState<string>('direct-hub');
+  const [userLockedScene, setUserLockedScene] = useState(false);
 
   const toggleService = (id: ServiceId) => {
     setSelectedServices((prev) =>
@@ -55,6 +61,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           : prev
         : [...prev, id]
     );
+    setFocusedSceneId(id);
+    setUserLockedScene(true);
   };
 
   const selectedServiceNames = SERVICES.filter((s) =>
@@ -62,6 +70,36 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   )
     .map((s) => s.title)
     .join(', ');
+
+  const contactScenes: DynamicVisualScene[] = useMemo(() => {
+    const baseScene: DynamicVisualScene = {
+      id: 'direct-hub',
+      image: '/images/contact-studio-connect.jpg',
+      imageAlt: '3D emerald chat speech bubble and glowing cyan message wave',
+      badge: submitted ? 'INQUIRY LOGGED · NEXT STEPS' : 'DIRECT ACCESS · WHATSAPP & BRIEF',
+      headline: submitted
+        ? 'Your Brief Is Ready With GrowthAxis'
+        : 'Fast, Direct Project Conversations',
+      caption: submitted
+        ? `Selected focus: ${selectedServiceNames}`
+        : 'Share a project brief or message our strategists directly on WhatsApp.',
+      tags: ['WhatsApp Direct', 'Brief Review', 'Discovery Call'],
+      accent: 'emerald',
+    };
+
+    const serviceScenes: DynamicVisualScene[] = SERVICES.map((svc) => ({
+      id: svc.id,
+      image: svc.showcaseImage,
+      imageAlt: svc.showcaseAlt,
+      badge: `INQUIRY FOCUS · ${svc.stageBadge}`,
+      headline: svc.title,
+      caption: svc.stageCaption,
+      tags: svc.deliverables.slice(0, 2),
+      accent: svc.accentTone,
+    }));
+
+    return [baseScene, ...serviceScenes];
+  }, [submitted, selectedServiceNames]);
 
   const briefWhatsappText = `Hi GrowthAxis! My name is ${name || 'there'}${
     company ? ` (${company})` : ''
@@ -81,6 +119,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     });
     setDeliveryStatus(result.status);
     setSubmitted(true);
+    setFocusedSceneId('direct-hub');
     setIsSubmitting(false);
   };
 
@@ -91,6 +130,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         title="Let’s Plan, Create &"
         highlight="Grow Together."
         description="Share your goals using the inquiry form below or start a direct WhatsApp conversation with the GrowthAxis team."
+        visualStage={
+          <DynamicVisualStage
+            scenes={contactScenes}
+            activeId={userLockedScene ? focusedSceneId : undefined}
+            onSelectScene={(id) => {
+              setFocusedSceneId(id);
+              setUserLockedScene(true);
+            }}
+            pauseAutoCycle={userLockedScene}
+            autoAdvanceMs={4600}
+            variant="hero"
+          />
+        }
       />
 
       <section className="py-12 sm:py-16">
@@ -133,19 +185,29 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </SpotlightSurface>
 
-              {/* What Happens Next */}
+              {/* What Happens Next with Live Team Preview */}
               <SpotlightSurface
                 spotColor="rgba(54, 250, 230, 0.14)"
-                className="ga-glass-panel rounded-[22px] p-6"
+                className="ga-glass-panel rounded-[22px] overflow-hidden"
               >
-                <div
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 light:via-[#06948A]/25 to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div className="relative z-10">
-                  <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#4EECE0] light:text-[#057D74] mb-4">
-                    What Happens Next
-                  </h3>
+                <div className="relative h-[138px] overflow-hidden border-b border-white/[0.08] light:border-[#0B4256]/10">
+                  <img
+                    src="/images/about-team-strategy.jpg"
+                    alt="GrowthAxis team reviewing digital strategy and analytics"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#031B28] via-[#031B28]/45 to-transparent light:from-[#06202E]/75 light:via-transparent" />
+                  <div className="absolute inset-x-5 bottom-3 flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#4EECE0] light:text-[#86FAF2]">
+                      What Happens Next
+                    </span>
+                    <span className="text-[11px] font-medium text-[#D6ECF2] light:text-white">
+                      3-Step Review
+                    </span>
+                  </div>
+                </div>
+
+                <div className="relative z-10 p-6">
                   <ol className="space-y-3.5 text-sm">
                     {[
                       'We review your business context, goals, and current digital challenges.',

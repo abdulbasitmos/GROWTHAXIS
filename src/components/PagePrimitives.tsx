@@ -92,6 +92,7 @@ interface PageHeroProps {
   onPrimaryCta?: () => void;
   secondaryCtaLabel?: string;
   onSecondaryCta?: () => void;
+  visualStage?: React.ReactNode;
 }
 
 /** Clean subpage header in the GrowthAxis Hero typography and palette */
@@ -104,66 +105,84 @@ export const PageHero: React.FC<PageHeroProps> = ({
   onPrimaryCta,
   secondaryCtaLabel,
   onSecondaryCta,
+  visualStage,
 }) => {
   return (
     <section className="relative z-20 pt-8 sm:pt-12 pb-10 sm:pb-14 border-b border-white/[0.06] light:border-[#0B4256]/10">
       <div className="mx-auto max-w-[1536px] px-5 sm:px-8 lg:px-[52px] xl:px-[68px]">
-        <div className="max-w-3xl">
-          <div
-            className="ga-hero-stagger inline-flex items-center gap-2.5 px-[18px] py-[5.5px] rounded-full bg-[#074B4F]/68 border border-[#4AE6D8]/35 backdrop-blur-sm shadow-[0_0_24px_rgba(54,250,230,0.12)] light:bg-[#E5F7F5] light:border-[#06948A]/28 light:shadow-none"
-            style={{ animationDelay: '40ms' }}
-          >
-            <span
-              className="w-2 h-2 rounded-full bg-[#36FAE6] shadow-[0_0_10px_#36FAE6] light:bg-[#06948A] light:shadow-none"
-              aria-hidden="true"
-            />
-            <span className="text-[13px] sm:text-[14px] font-medium tracking-[0.015em] text-[#98F6EE] light:text-[#056D65]">
-              {badge}
-            </span>
+        <div
+          className={
+            visualStage
+              ? 'grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10'
+              : ''
+          }
+        >
+          <div className={visualStage ? 'lg:col-span-7' : 'max-w-3xl'}>
+            <div
+              className="ga-hero-stagger inline-flex items-center gap-2.5 px-[18px] py-[5.5px] rounded-full bg-[#074B4F]/68 border border-[#4AE6D8]/35 backdrop-blur-sm shadow-[0_0_24px_rgba(54,250,230,0.12)] light:bg-[#E5F7F5] light:border-[#06948A]/28 light:shadow-none"
+              style={{ animationDelay: '40ms' }}
+            >
+              <span
+                className="w-2 h-2 rounded-full bg-[#36FAE6] shadow-[0_0_10px_#36FAE6] light:bg-[#06948A] light:shadow-none"
+                aria-hidden="true"
+              />
+              <span className="text-[13px] sm:text-[14px] font-medium tracking-[0.015em] text-[#98F6EE] light:text-[#056D65]">
+                {badge}
+              </span>
+            </div>
+
+            <h1
+              className="ga-hero-stagger mt-4 text-[34px] sm:text-[46px] lg:text-[50px] xl:text-[52px] font-bold leading-[1.09] tracking-[-0.025em] text-white light:text-[#082433]"
+              style={{ animationDelay: '100ms' }}
+            >
+              {title}{' '}
+              <span className="ga-text-gradient">{highlight}</span>
+            </h1>
+
+            <p
+              className="ga-hero-stagger mt-4 max-w-2xl text-[16px] sm:text-[18px] leading-[1.55] text-[#D8E7ED] light:text-[#355464]"
+              style={{ animationDelay: '170ms' }}
+            >
+              {description}
+            </p>
+
+            {(primaryCtaLabel || secondaryCtaLabel) && (
+              <div
+                className="ga-hero-stagger mt-7 flex flex-wrap items-center gap-4"
+                style={{ animationDelay: '240ms' }}
+              >
+                {primaryCtaLabel && onPrimaryCta && (
+                  <button
+                    type="button"
+                    onClick={onPrimaryCta}
+                    className="ga-whatsapp-btn inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full text-white font-semibold text-[15px] cursor-pointer group"
+                  >
+                    <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                    <span>{primaryCtaLabel}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </button>
+                )}
+
+                {secondaryCtaLabel && onSecondaryCta && (
+                  <button
+                    type="button"
+                    onClick={onSecondaryCta}
+                    className="ga-outline-btn inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full text-[#EDF8FB] light:text-[#082433] font-medium text-[15px] cursor-pointer group"
+                  >
+                    <span>{secondaryCtaLabel}</span>
+                    <ArrowRight className="w-4 h-4 text-[#4EECE0] light:text-[#057D74] transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
-          <h1
-            className="ga-hero-stagger mt-4 text-[34px] sm:text-[46px] lg:text-[52px] font-bold leading-[1.09] tracking-[-0.025em] text-white light:text-[#082433]"
-            style={{ animationDelay: '100ms' }}
-          >
-            {title}{' '}
-            <span className="ga-text-gradient">{highlight}</span>
-          </h1>
-
-          <p
-            className="ga-hero-stagger mt-4 max-w-2xl text-[16px] sm:text-[18px] leading-[1.55] text-[#D8E7ED] light:text-[#355464]"
-            style={{ animationDelay: '170ms' }}
-          >
-            {description}
-          </p>
-
-          {(primaryCtaLabel || secondaryCtaLabel) && (
+          {visualStage && (
             <div
-              className="ga-hero-stagger mt-7 flex flex-wrap items-center gap-4"
-              style={{ animationDelay: '240ms' }}
+              className="ga-hero-stagger lg:col-span-5"
+              style={{ animationDelay: '190ms' }}
             >
-              {primaryCtaLabel && onPrimaryCta && (
-                <button
-                  type="button"
-                  onClick={onPrimaryCta}
-                  className="ga-whatsapp-btn inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full text-white font-semibold text-[15px] cursor-pointer group"
-                >
-                  <WhatsAppIcon className="w-5 h-5 shrink-0" />
-                  <span>{primaryCtaLabel}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </button>
-              )}
-
-              {secondaryCtaLabel && onSecondaryCta && (
-                <button
-                  type="button"
-                  onClick={onSecondaryCta}
-                  className="ga-outline-btn inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full text-[#EAF7FA] light:text-[#082433] font-medium text-[15px] cursor-pointer group"
-                >
-                  <span>{secondaryCtaLabel}</span>
-                  <ArrowRight className="w-4 h-4 text-[#4EECE0] light:text-[#057D74] transition-transform duration-200 group-hover:translate-x-0.5" />
-                </button>
-              )}
+              {visualStage}
             </div>
           )}
         </div>

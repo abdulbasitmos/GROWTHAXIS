@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { useTheme } from '../utils/theme';
 
 interface BusinessGrowthWidgetProps {
@@ -6,24 +6,71 @@ interface BusinessGrowthWidgetProps {
   badgeText?: string;
   barHeights?: number[];
   className?: string;
+  dynamicMode?: boolean;
+}
+
+interface WidgetTelemetryFrame {
+  title: string;
+  badgeText: string;
+  barHeights: number[];
 }
 
 const DEFAULT_BARS = [24, 32, 44, 50, 62, 74, 86];
 
-/** Floating 3D-tilted glassmorphic chart card with staggered bar rise and animated trend line */
+const TELEMETRY_FRAMES: WidgetTelemetryFrame[] = [
+  {
+    title: 'Business Growth',
+    badgeText: 'Plan · Create',
+    barHeights: [24, 32, 44, 50, 62, 74, 86],
+  },
+  {
+    title: 'Social Reach',
+    badgeText: 'Campaigns',
+    barHeights: [28, 40, 48, 58, 66, 78, 90],
+  },
+  {
+    title: 'Web & Apps',
+    badgeText: 'Conversion',
+    barHeights: [22, 36, 52, 56, 70, 80, 92],
+  },
+];
+
+/** Floating 3D-tilted glassmorphic chart card with staggered bar rise, live focus cycle, and animated trend line */
 export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
-  title = 'Business Growth',
+  title,
   badgeText,
-  barHeights = DEFAULT_BARS,
+  barHeights,
   className = '',
+  dynamicMode = false,
 }) => {
   const uid = useId().replace(/:/g, '');
   const { isLight } = useTheme();
+  const [frameIndex, setFrameIndex] = useState(0);
+
+  useEffect(() => {
+    if (!dynamicMode) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setFrameIndex((prev) => (prev + 1) % TELEMETRY_FRAMES.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [dynamicMode]);
+
+  const activeFrame = dynamicMode ? TELEMETRY_FRAMES[frameIndex] : null;
+  const resolvedTitle = title || activeFrame?.title || 'Business Growth';
+  const resolvedBadge = badgeText ?? activeFrame?.badgeText;
+  const resolvedBars = barHeights || activeFrame?.barHeights || DEFAULT_BARS;
+
   const barGradId = `holoBarGrad_${uid}`;
   const lineGradId = `holoLineGrad_${uid}`;
   const glowFilterId = `holoLineGlow_${uid}`;
 
-  const bars = barHeights.slice(0, 7).map((h, i) => ({
+  const bars = resolvedBars.slice(0, 7).map((h, i) => ({
     x: 14 + i * 24,
     y: 122 - h,
     h,
@@ -35,12 +82,18 @@ export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
       aria-hidden="true"
     >
       <div className="flex items-center justify-between gap-2 mb-1">
-        <div className="text-[16px] xl:text-[17.5px] font-medium light:font-semibold tracking-[-0.01em] text-[#F1FAFC] light:text-[#082433]">
-          {title}
+        <div
+          key={resolvedTitle}
+          className="ga-panel-pop text-[15.5px] xl:text-[17px] font-medium light:font-semibold tracking-[-0.01em] text-[#F1FAFC] light:text-[#082433] whitespace-nowrap"
+        >
+          {resolvedTitle}
         </div>
-        {badgeText && (
-          <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#36FAE6]/20 border border-[#36FAE6]/45 text-[#66FDF2] light:bg-[#06948A]/12 light:border-[#06948A]/30 light:text-[#057D74]">
-            {badgeText}
+        {resolvedBadge && (
+          <span
+            key={resolvedBadge}
+            className="ga-panel-pop text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#36FAE6]/20 border border-[#36FAE6]/45 text-[#66FDF2] light:bg-[#06948A]/12 light:border-[#06948A]/30 light:text-[#057D74] whitespace-nowrap"
+          >
+            {resolvedBadge}
           </span>
         )}
       </div>
@@ -81,7 +134,7 @@ export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
           strokeWidth="1"
         />
 
-        {/* 7 Ascending Gradient Bars with staggered rise animation */}
+        {/* 7 Ascending Gradient Bars with smooth height transitions */}
         {bars.map((bar, idx) => (
           <rect
             key={idx}
@@ -91,7 +144,7 @@ export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
             height={bar.h}
             rx="2"
             fill={`url(#${barGradId})`}
-            className="ga-bar-rise"
+            className="ga-bar-rise transition-all duration-500 ease-out"
             style={{ animationDelay: `${300 + idx * 65}ms` }}
           />
         ))}

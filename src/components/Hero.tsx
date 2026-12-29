@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { WhatsAppIcon } from './Icons';
 import { BusinessGrowthWidget } from './BusinessGrowthWidget';
@@ -9,7 +9,30 @@ interface HeroProps {
   onWatchStory: () => void;
 }
 
+const HERO_FOCUS_EVENTS = [
+  'Social Campaigns',
+  'Web & App Engineering',
+  'Business Growth',
+];
+
 export const Hero: React.FC<HeroProps> = ({ onOpenWhatsApp, onWatchStory }) => {
+  const [focusIdx, setFocusIdx] = useState(0);
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setFocusIdx((prev) => (prev + 1) % HERO_FOCUS_EVENTS.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentFocus = HERO_FOCUS_EVENTS[focusIdx];
+
   return (
     <section
       id="top"
@@ -20,17 +43,27 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWhatsApp, onWatchStory }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-0">
           {/* Left Column: Eyebrow, Display Headline, Subtitle, CTA Row */}
           <div className="relative z-30 lg:col-span-7 xl:col-span-7">
-            {/* Digital Growth Agency Pill Badge */}
+            {/* Digital Growth Agency Pill Badge with Dynamic Focus Tag */}
             <div
-              className="ga-hero-stagger inline-flex items-center gap-2 px-[18px] py-[5.5px] rounded-full bg-[#074B4F]/72 border border-[#4AE6D8]/35 backdrop-blur-sm shadow-[0_4px_20px_rgba(46,245,223,0.1)] light:bg-[#E5F7F5] light:border-[#06948A]/28 light:shadow-none"
+              className="ga-hero-stagger inline-flex flex-wrap items-center gap-2 px-[18px] py-[5.5px] rounded-full bg-[#074B4F]/72 border border-[#4AE6D8]/35 backdrop-blur-sm shadow-[0_4px_20px_rgba(46,245,223,0.1)] light:bg-[#E5F7F5] light:border-[#06948A]/28 light:shadow-none"
               style={{ animationDelay: '40ms' }}
             >
               <span
-                className="w-1.5 h-1.5 rounded-full bg-[#36FAE6] shadow-[0_0_8px_#36FAE6] light:bg-[#06948A] light:shadow-none"
+                className="w-1.5 h-1.5 rounded-full bg-[#36FAE6] shadow-[0_0_8px_#36FAE6] light:bg-[#06948A] light:shadow-none animate-pulse"
                 aria-hidden="true"
               />
               <span className="text-[13.5px] sm:text-[14.5px] font-medium tracking-[0.015em] text-[#98F6EE] light:text-[#056D65]">
                 Digital Growth Agency
+              </span>
+              <span
+                className="hidden sm:inline-block h-3 w-px bg-[#4AE6D8]/35 light:bg-[#06948A]/25"
+                aria-hidden="true"
+              />
+              <span
+                key={currentFocus}
+                className="ga-panel-pop hidden sm:inline-block text-[12px] font-semibold text-[#E8FDFB] light:text-[#04524C]"
+              >
+                {currentFocus}
               </span>
             </div>
 
@@ -98,7 +131,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWhatsApp, onWatchStory }) => {
                 className="ga-portrait-enter absolute left-[-8px] sm:left-[18px] bottom-0 h-[335px] sm:h-[405px] w-auto object-contain object-bottom z-10 drop-shadow-[0_16px_32px_rgba(0,12,20,0.5)] light:drop-shadow-[0_14px_26px_rgba(8,42,58,0.18)]"
               />
               <div className="absolute right-[6px] sm:right-[14px] top-[24px] sm:top-[32px] z-20 scale-[0.68] sm:scale-[0.88] origin-top-right">
-                <BusinessGrowthWidget />
+                <BusinessGrowthWidget dynamicMode />
               </div>
               <div className="absolute right-[10px] sm:right-[20px] bottom-[34px] sm:bottom-[58px] z-20 scale-[0.76] sm:scale-100 origin-bottom-right">
                 <HandwrittenCallout />
@@ -120,7 +153,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWhatsApp, onWatchStory }) => {
           </div>
 
           <div className="absolute right-[4px] xl:right-[10px] min-[1420px]:right-[26px] top-[76px] xl:top-[82px] min-[1420px]:top-[86px] z-20 lg:scale-[0.84] xl:scale-[0.88] min-[1420px]:scale-100 origin-top-right">
-            <BusinessGrowthWidget />
+            <BusinessGrowthWidget dynamicMode />
           </div>
 
           <div className="absolute right-[-4px] min-[1420px]:right-[-4px] bottom-[34px] min-[1420px]:bottom-[42px] z-20 lg:scale-[0.86] xl:scale-[0.92] min-[1420px]:scale-100 origin-bottom-right">

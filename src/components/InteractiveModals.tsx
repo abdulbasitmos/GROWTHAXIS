@@ -7,6 +7,43 @@ import {
 } from '../data/siteContent';
 import { BrandMark } from './BrandLogo';
 import { WhatsAppIcon } from './Icons';
+import {
+  DynamicVisualScene,
+  DynamicVisualStage,
+} from './DynamicVisualStage';
+
+const STORY_SCENES: DynamicVisualScene[] = [
+  {
+    id: 'story-plan',
+    image: '/images/about-pillar-plan.jpg',
+    imageAlt: 'Glowing cyan roadmap nodes along an upward translucent glass track',
+    badge: '01 · PLAN',
+    headline: 'Diagnose Challenges Before Building',
+    caption: 'We map audience friction, brand messaging, and digital opportunities into a clear roadmap.',
+    tags: ['Channel Audit', 'Goals', 'Roadmap'],
+    accent: 'cyan',
+  },
+  {
+    id: 'story-create',
+    image: '/images/about-pillar-create.jpg',
+    imageAlt: 'Angled dark-glass laptop and floating smartphone displaying modular UI blocks',
+    badge: '02 · CREATE',
+    headline: 'Design & Engineer With Precision',
+    caption: 'Modern websites, custom apps, and brand content built for trust, speed, and usability.',
+    tags: ['UI/UX Craft', 'Web & Mobile', 'Brand Content'],
+    accent: 'indigo',
+  },
+  {
+    id: 'story-grow',
+    image: '/images/about-pillar-grow.jpg',
+    imageAlt: 'Luminous emerald and gold waves rising beside crystal progress bars',
+    badge: '03 · GROW',
+    headline: 'Turn Traffic Into Lasting Growth',
+    caption: 'Integrated marketing, conversion tuning, and WhatsApp lead flows working as one system.',
+    tags: ['Campaigns', 'Conversions', 'Scale'],
+    accent: 'gold',
+  },
+];
 
 export type ActiveModal =
   | null
@@ -183,22 +220,17 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
               How GrowthAxis helps businesses address digital challenges with coordinated strategy and execution.
             </p>
 
-            {/* Clean Story Stage */}
-            <div className="mt-5 relative rounded-2xl overflow-hidden border border-[#36FAE6]/25 py-10 px-6 bg-[#021621] light:border-[#06948A]/24 light:bg-[#F0F7F9] flex flex-col items-center justify-center text-center">
-              <img
-                src="/images/hero-bg-office.jpg"
-                alt=""
-                className="absolute inset-0 w-full h-full object-cover opacity-40 light:opacity-[0.12]"
+            {/* Interactive Story Stage */}
+            <div className="mt-5 space-y-4">
+              <DynamicVisualStage
+                scenes={STORY_SCENES}
+                autoAdvanceMs={4200}
+                variant="hero"
               />
-              <div
-                className="hidden light:block absolute inset-0 bg-gradient-to-b from-white/75 to-[#EAF5F6]/85"
-                aria-hidden="true"
-              />
-              <div className="relative z-10 max-w-md">
-                <div className="mx-auto mb-4 flex justify-center">
-                  <BrandMark className="w-12 h-12" />
-                </div>
-                <p className="text-lg font-bold text-white light:text-[#082433] leading-relaxed">
+
+              <div className="rounded-2xl border border-[#36FAE6]/20 bg-[#021621]/75 px-5 py-4 light:border-[#06948A]/20 light:bg-[#F0F7F9] flex items-center gap-4">
+                <BrandMark className="w-10 h-10 shrink-0" />
+                <p className="text-[13.5px] font-medium text-[#E4F3F7] light:text-[#082433] leading-relaxed">
                   “Every business has untapped digital potential — our focus is unlocking it with clear strategy, modern engineering, and dedicated execution.”
                 </p>
               </div>

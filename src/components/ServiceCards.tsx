@@ -90,13 +90,27 @@ export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) =
                   service.theme
                 )}`}
               >
-                {/* Full-bleed bespoke 3D product render background */}
+                {/* Full-bleed bespoke 3D product render background (unique per card) */}
                 <img
                   src={service.image}
                   alt={service.imageAlt}
                   className="absolute inset-0 w-full h-full object-cover object-right transition-transform duration-700 ease-out group-hover:scale-[1.07]"
                   loading="eager"
                 />
+
+                {/* Micro Dynamic Event Tag on Hover */}
+                <div
+                  className="pointer-events-none absolute top-4 right-4 z-20 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
+                  aria-hidden="true"
+                >
+                  <span
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#021722]/85 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-[0.07em] light:bg-white/92 light:border-[#0B4256]/15"
+                    style={{ color: service.linkColor }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                    {service.deliverables[0]}
+                  </span>
+                </div>
 
                 {/* Static teal sweep glow on Card 1 */}
                 {service.theme === 'social' && !isLight && (

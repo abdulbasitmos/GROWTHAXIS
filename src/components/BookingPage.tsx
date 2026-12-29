@@ -32,6 +32,10 @@ import {
 import { WhatsAppIcon } from './Icons';
 import { SpotlightSurface } from './MotionPrimitives';
 import { SectionEyebrow } from './PagePrimitives';
+import {
+  DynamicVisualScene,
+  DynamicVisualStage,
+} from './DynamicVisualStage';
 
 interface BookingPageProps {
   initialPackageId?: PackageId | null;
@@ -183,6 +187,54 @@ export const BookingPage: React.FC<BookingPageProps> = ({
     () => formatHumanDate(selectedDateIso),
     [selectedDateIso]
   );
+
+  const summaryStageScenes: DynamicVisualScene[] = useMemo(() => {
+    if (step === 1) {
+      return [
+        {
+          id: 'step-1-package',
+          image: '/images/about-pillar-plan.jpg',
+          imageAlt: 'Strategic roadmap timeline leading into your GrowthAxis consultation',
+          badge: 'STEP 1 · SELECTED PACKAGE',
+          headline: selectedPackage.title,
+          caption: selectedPackage.bestFor,
+          accent: selectedPackage.accentTone,
+        },
+      ];
+    }
+
+    if (step === 2) {
+      return [
+        {
+          id: 'schedule-slot',
+          image: '/images/booking-consultation.jpg',
+          imageAlt: 'Translucent glass calendar and video consultation icon on dark teal stage',
+          badge: 'STEP 2 · CONSULTATION SLOT',
+          headline: `${formattedDate} · ${selectedTime}`,
+          caption: `${selectedFormatObj.label} — ${selectedFormatObj.detail}`,
+          accent: 'emerald',
+        },
+      ];
+    }
+
+    return [
+      {
+        id: 'confirm-ready',
+        image: '/images/contact-studio-connect.jpg',
+        imageAlt: '3D emerald chat bubble and luminous message wave',
+        badge: 'STEP 3 · READY TO CONFIRM',
+        headline: `${selectedPackage.shortLabel}`,
+        caption: `Reserved for ${formattedDate} at ${selectedTime} via ${selectedFormatObj.label}.`,
+        accent: selectedPackage.accentTone,
+      },
+    ];
+  }, [
+    step,
+    formattedDate,
+    selectedTime,
+    selectedFormatObj,
+    selectedPackage,
+  ]);
 
   const goToStep = (nextStep: BookingStep) => {
     setFormError(null);
@@ -385,13 +437,29 @@ export const BookingPage: React.FC<BookingPageProps> = ({
             <div className="ga-panel-pop max-w-2xl mx-auto">
               <SpotlightSurface
                 spotColor="rgba(54, 250, 230, 0.16)"
-                className="rounded-[24px] border border-[#4AE6D8]/35 bg-gradient-to-b from-[#063144]/95 to-[#031C29]/98 p-7 sm:p-10 shadow-[0_24px_64px_rgba(0,10,18,0.56)] light:border-[#06948A]/25 light:from-white light:to-[#F8FBFD] light:shadow-[0_20px_54px_rgba(8,42,58,0.10)]"
+                className="rounded-[24px] border border-[#4AE6D8]/35 bg-gradient-to-b from-[#063144]/95 to-[#031C29]/98 overflow-hidden shadow-[0_24px_64px_rgba(0,10,18,0.56)] light:border-[#06948A]/25 light:from-white light:to-[#F8FBFD] light:shadow-[0_20px_54px_rgba(8,42,58,0.10)]"
               >
-                <div
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#52EEE1]/55 light:via-[#06948A]/35 to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div className="relative z-10 text-center">
+                <div className="relative h-[145px] w-full overflow-hidden border-b border-white/[0.08] light:border-[#0B4256]/10">
+                  <img
+                    src="/images/booking-consultation.jpg"
+                    alt="Scheduled GrowthAxis consultation preview"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#05293A] via-[#05293A]/40 to-transparent light:from-white light:via-white/30" />
+                  <div className="absolute left-6 bottom-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#021722]/85 border border-[#36FAE6]/35 backdrop-blur-md text-[11px] font-bold uppercase tracking-[0.08em] text-[#7EF9F6] light:bg-white/95 light:border-[#06948A]/25 light:text-[#057D74]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#36FAE6] light:bg-[#06948A]" />
+                    <span>
+                      {formattedDate} · {selectedTime}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-7 sm:p-10">
+                  <div
+                    className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#52EEE1]/55 light:via-[#06948A]/35 to-transparent pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <div className="relative z-10 text-center">
                   <div
                     className={`ga-check-bounce mx-auto w-14 h-14 rounded-full flex items-center justify-center ${
                       deliveryStatus === 'sent'
@@ -564,6 +632,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
                     Book Another Session
                   </button>
                 </div>
+                </div>
               </SpotlightSurface>
             </div>
           ) : (
@@ -613,16 +682,25 @@ export const BookingPage: React.FC<BookingPageProps> = ({
                                 ? pkg.linkColor
                                 : 'var(--ga-border-card)',
                             }}
-                            className={`ga-glass-panel rounded-[20px] p-5 sm:p-6 cursor-pointer flex flex-col justify-between transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ga-cyan-bright)] ${
+                            className={`ga-glass-panel rounded-[20px] overflow-hidden cursor-pointer flex flex-col justify-between transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ga-cyan-bright)] ${
                               isSelected
                                 ? 'ring-1 ring-[#36FAE6]/55 bg-[#063144]/90 shadow-[0_18px_44px_rgba(0,12,22,0.55),0_0_24px_rgba(54,250,230,0.12)] light:ring-[#06897F]/45 light:bg-[#F3FBFA] light:shadow-[0_14px_34px_rgba(6,137,127,0.14)]'
                                 : 'hover:border-white/28 light:hover:border-[#0B4256]/28'
                             }`}
                           >
-                            <div className="relative z-10">
-                              <div className="flex items-center justify-between gap-3">
+                            {/* Compact Event-Matched Visual Header */}
+                            <div className="relative h-[108px] w-full overflow-hidden border-b border-white/[0.08] light:border-[#0B4256]/10">
+                              <img
+                                src={pkg.image}
+                                alt={pkg.imageAlt}
+                                className={`w-full h-full object-cover object-center transition-transform duration-700 ease-out ${
+                                  isSelected ? 'scale-[1.05]' : 'group-hover:scale-[1.04]'
+                                }`}
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#031B28] via-[#031B28]/35 to-transparent light:from-[#06202E]/70 light:via-transparent" />
+                              <div className="absolute inset-x-4 top-3 flex items-center justify-between gap-2">
                                 <span
-                                  className="text-xs font-semibold tracking-wide"
+                                  className="text-[10.5px] font-bold uppercase tracking-[0.06em] px-2.5 py-0.5 rounded-full bg-[#021722]/82 backdrop-blur-md border border-white/15 light:bg-white/92 light:border-[#0B4256]/15"
                                   style={{ color: pkg.linkColor }}
                                 >
                                   {pkg.shortLabel}
@@ -632,21 +710,25 @@ export const BookingPage: React.FC<BookingPageProps> = ({
                                   className={`w-6 h-6 rounded-full flex items-center justify-center border transition-colors shrink-0 ${
                                     isSelected
                                       ? 'bg-[#36FAE6] border-[#36FAE6] text-[#021C29] light:bg-[#06897F] light:border-[#06897F] light:text-white'
-                                      : 'border-white/25 bg-white/[0.03] text-transparent light:border-[#0B4256]/25 light:bg-[#0B4256]/[0.03]'
+                                      : 'border-white/35 bg-[#021722]/65 text-transparent light:border-white/75 light:bg-white/70'
                                   }`}
                                   aria-hidden="true"
                                 >
                                   <Check className="w-3.5 h-3.5 stroke-[2.8]" />
                                 </span>
                               </div>
+                            </div>
 
-                              <h3 className="mt-2.5 text-[18.5px] sm:text-[19.5px] font-bold text-white light:text-[#082433] leading-snug">
-                                {pkg.title}
-                              </h3>
+                            <div className="relative z-10 p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                              <div>
+                                <h3 className="text-[18.5px] sm:text-[19.5px] font-bold text-white light:text-[#082433] leading-snug">
+                                  {pkg.title}
+                                </h3>
 
-                              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#BED6DF] light:text-[#355464]">
-                                {pkg.description}
-                              </p>
+                                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#BED6DF] light:text-[#355464]">
+                                  {pkg.description}
+                                </p>
+                              </div>
 
                               <ul className="mt-4 pt-3.5 border-t border-white/[0.08] light:border-[#0B4256]/10 space-y-1.5">
                                 {pkg.deliverables.slice(0, 3).map((item) => (
@@ -1054,8 +1136,15 @@ export const BookingPage: React.FC<BookingPageProps> = ({
                 )}
               </div>
 
-              {/* Right 4 Columns: Clean Sticky Booking Receipt */}
-              <div className="lg:col-span-4 lg:sticky lg:top-[96px]">
+              {/* Right 4 Columns: Live Dynamic Visual Preview + Sticky Booking Receipt */}
+              <div className="lg:col-span-4 lg:sticky lg:top-[96px] space-y-4">
+                <DynamicVisualStage
+                  scenes={summaryStageScenes}
+                  pauseAutoCycle
+                  showControls={false}
+                  variant="compact"
+                />
+
                 <SpotlightSurface
                   spotColor={packageSpotColor(selectedPackage.theme)}
                   style={{ borderColor: selectedPackage.borderColor }}

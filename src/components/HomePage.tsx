@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Hero } from './Hero';
 import { ServiceCards } from './ServiceCards';
 import { ApproachSection } from './ApproachSection';
 import { CtaBanner, SectionEyebrow } from './PagePrimitives';
 import { SpotlightSurface } from './MotionPrimitives';
+import {
+  DynamicVisualScene,
+  DynamicVisualStage,
+} from './DynamicVisualStage';
 import { HOME_VALUE_PILLARS, NavKey, ServiceId } from '../data/siteContent';
 
 interface HomePageProps {
@@ -20,6 +24,26 @@ export const HomePage: React.FC<HomePageProps> = ({
   onSelectService,
   onSelectNav,
 }) => {
+  const [activePillarId, setActivePillarId] = useState<string>(
+    HOME_VALUE_PILLARS[0].id
+  );
+  const [userLockedPillar, setUserLockedPillar] = useState(false);
+
+  const pillarScenes: DynamicVisualScene[] = useMemo(
+    () =>
+      HOME_VALUE_PILLARS.map((pillar) => ({
+        id: pillar.id,
+        image: pillar.image,
+        imageAlt: pillar.imageAlt,
+        badge: pillar.badge,
+        headline: pillar.title,
+        caption: pillar.caption,
+        tags: pillar.tags,
+        accent: pillar.accent,
+      })),
+    []
+  );
+
   return (
     <div>
       {/* Band 1: Signature Hero */}
@@ -31,7 +55,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Band 3: 4-Step Approach */}
       <ApproachSection />
 
-      {/* Band 4: Focused Partnership Value */}
+      {/* Band 4: Interactive Partnership Showcase */}
       <section
         aria-labelledby="why-growthaxis-heading"
         className="relative py-12 sm:py-16 border-t border-white/[0.06] light:border-[#0B4256]/10"
@@ -58,30 +82,83 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {HOME_VALUE_PILLARS.map((pillar, idx) => (
-              <SpotlightSurface
-                key={pillar.title}
-                spotColor="rgba(54, 250, 230, 0.16)"
-                className="ga-glass-panel ga-glass-panel-hover group h-full rounded-[22px] p-6 sm:p-7"
-              >
-                <div
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 light:via-[#06948A]/25 to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div className="relative z-10">
-                  <div className="ga-step-circle inline-flex items-center justify-center w-10 h-10 rounded-full text-[#7EF9F6] light:text-[#057D74] text-xs font-bold mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5">
-                    0{idx + 1}
-                  </div>
-                  <h3 className="text-[18px] font-bold text-white light:text-[#082433] leading-snug">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[#C2D9E2] light:text-[#355464]">
-                    {pillar.description}
-                  </p>
-                </div>
-              </SpotlightSurface>
-            ))}
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            <div className="lg:col-span-6 flex flex-col justify-between gap-4">
+              {HOME_VALUE_PILLARS.map((pillar, idx) => {
+                const isActive = activePillarId === pillar.id;
+                return (
+                  <SpotlightSurface
+                    key={pillar.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      setActivePillarId(pillar.id);
+                      setUserLockedPillar(true);
+                    }}
+                    onMouseEnter={() => setActivePillarId(pillar.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActivePillarId(pillar.id);
+                        setUserLockedPillar(true);
+                      }
+                    }}
+                    spotColor="rgba(54, 250, 230, 0.16)"
+                    className={`ga-glass-panel group rounded-[20px] p-5 sm:p-6 cursor-pointer transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ga-cyan-bright)] ${
+                      isActive
+                        ? 'border-[#36FAE6]/65 ring-1 ring-[#36FAE6]/35 shadow-[0_18px_42px_rgba(0,12,20,0.48)] light:border-[#06897F]/60 light:ring-[#06897F]/25 light:bg-[#F3FBFA]'
+                        : 'hover:border-white/25 light:hover:border-[#0B4256]/25'
+                    }`}
+                  >
+                    <div
+                      className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 light:via-[#06948A]/25 to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <div className="relative z-10 flex items-start gap-4">
+                      <div
+                        className={`ga-step-circle inline-flex items-center justify-center w-10 h-10 rounded-full text-xs font-bold shrink-0 mt-0.5 transition-transform duration-300 ${
+                          isActive
+                            ? 'scale-110 border-[#36FAE6] text-[#36FAE6] light:border-[#06897F] light:text-[#057D74]'
+                            : 'text-[#7EF9F6] light:text-[#057D74] group-hover:scale-105'
+                        }`}
+                      >
+                        0{idx + 1}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-[17.5px] font-bold text-white light:text-[#082433] leading-snug">
+                            {pillar.title}
+                          </h3>
+                          <ArrowRight
+                            className={`w-4 h-4 shrink-0 transition-all duration-200 ${
+                              isActive
+                                ? 'text-[#36FAE6] light:text-[#057D74] translate-x-0.5 opacity-100'
+                                : 'text-[#7FB6C4] opacity-40 group-hover:opacity-90'
+                            }`}
+                          />
+                        </div>
+                        <p className="mt-1.5 text-[14px] leading-[1.58] text-[#C2D9E2] light:text-[#355464]">
+                          {pillar.description}
+                        </p>
+                      </div>
+                    </div>
+                  </SpotlightSurface>
+                );
+              })}
+            </div>
+
+            <div className="lg:col-span-6">
+              <DynamicVisualStage
+                scenes={pillarScenes}
+                activeId={activePillarId}
+                onSelectScene={setActivePillarId}
+                pauseAutoCycle={userLockedPillar}
+                autoAdvanceMs={4800}
+                variant="panel"
+                className="h-full min-h-[340px]"
+              />
+            </div>
           </div>
         </div>
       </section>
