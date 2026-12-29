@@ -10,7 +10,7 @@ import {
 } from '../data/siteContent';
 import { WhatsAppIcon } from './Icons';
 import { CtaBanner, PageHero, SectionEyebrow } from './PagePrimitives';
-import { Reveal, SpotlightSurface } from './MotionPrimitives';
+import { SpotlightSurface } from './MotionPrimitives';
 
 const scopeSpotColor = (theme: BrandTheme) => {
   switch (theme) {
@@ -77,32 +77,30 @@ export const WorkPage: React.FC<WorkPageProps> = ({
       {/* Project Execution & Delivery Focus */}
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-[1536px] px-5 sm:px-8 lg:px-[52px] xl:px-[68px]">
-          <Reveal>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/[0.08]">
-              <div className="flex flex-wrap items-center gap-2.5">
-                {filters.map((f) => {
-                  const active = activeFilter === f.id;
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      onClick={() => setActiveFilter(f.id)}
-                      className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                        active
-                          ? 'bg-[#36FAE6] text-[#021C29] shadow-[0_0_22px_rgba(54,250,230,0.32)]'
-                          : 'bg-white/[0.05] text-[#D7E9EF] border border-white/10 hover:border-[#4EECE0]/45 hover:bg-white/[0.08]'
-                      }`}
-                    >
-                      {f.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <span className="text-xs text-[#9AB8C4]">
-                Core project deliverables built across client engagements
-              </span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/[0.08] light:border-[#0B4256]/10">
+            <div className="flex flex-wrap items-center gap-2.5">
+              {filters.map((f) => {
+                const active = activeFilter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setActiveFilter(f.id)}
+                    className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                      active
+                        ? 'bg-[#36FAE6] text-[#021C29] shadow-[0_0_22px_rgba(54,250,230,0.32)] light:bg-[#06897F] light:text-white light:shadow-[0_6px_18px_rgba(6,137,127,0.28)]'
+                        : 'bg-white/[0.05] text-[#D7E9EF] border border-white/10 hover:border-[#4EECE0]/45 hover:bg-white/[0.08] light:bg-white light:text-[#284A5A] light:border-[#0B4256]/15 light:hover:border-[#06948A]/45 light:hover:bg-[#F0FAF9]'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
             </div>
-          </Reveal>
+            <span className="text-xs text-[#9AB8C4] light:text-[#527282]">
+              Core project deliverables built across client engagements
+            </span>
+          </div>
 
           <div
             key={activeFilter}
@@ -119,30 +117,30 @@ export const WorkPage: React.FC<WorkPageProps> = ({
                 className="ga-glass-panel ga-glass-panel-hover group rounded-[22px] p-6 sm:p-7 flex flex-col justify-between"
               >
                 <div
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none"
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 light:via-[#06948A]/25 to-transparent pointer-events-none"
                   aria-hidden="true"
                 />
                 <div className="relative z-10">
                   <span
-                    className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-white/[0.06]"
+                    className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-white/[0.06] light:bg-[#0B4256]/[0.06]"
                     style={{ color: scope.linkColor }}
                   >
                     {scope.category}
                   </span>
 
-                  <h2 className="mt-4 text-[21px] font-bold text-white leading-snug">
+                  <h2 className="mt-4 text-[21px] font-bold text-white light:text-[#082433] leading-snug">
                     {scope.title}
                   </h2>
 
-                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#C8DEE6]">
+                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#C8DEE6] light:text-[#355464]">
                     {scope.description}
                   </p>
 
-                  <ul className="mt-5 pt-5 border-t border-white/[0.08] space-y-2.5">
+                  <ul className="mt-5 pt-5 border-t border-white/[0.08] light:border-[#0B4256]/10 space-y-2.5">
                     {scope.outputs.map((output) => (
                       <li
                         key={output}
-                        className="flex items-start gap-2.5 text-[13.5px] text-[#DCEEF3]"
+                        className="flex items-start gap-2.5 text-[13.5px] text-[#DCEEF3] light:text-[#264656]"
                       >
                         <CheckCircle2
                           className="w-4 h-4 shrink-0 mt-0.5"
@@ -154,7 +152,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({
                   </ul>
                 </div>
 
-                <div className="relative z-10 mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
+                <div className="relative z-10 mt-6 pt-4 border-t border-white/[0.08] light:border-[#0B4256]/10 flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => onSelectService(scope.serviceId)}
@@ -170,7 +168,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({
                     onClick={() =>
                       onBookPackage(getDefaultPackageForService(scope.serviceId))
                     }
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-[#16C47C]/16 border border-[#16C47C]/35 text-[#66F4B4] hover:bg-[#16C47C]/26 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-[#16C47C]/16 border border-[#16C47C]/35 text-[#66F4B4] hover:bg-[#16C47C]/26 light:bg-[#10B981]/12 light:border-[#10B981]/35 light:text-[#057A4B] light:hover:bg-[#10B981]/20 transition-colors cursor-pointer"
                   >
                     <Calendar className="w-3.5 h-3.5" />
                     <span>Book Package</span>
@@ -181,21 +179,21 @@ export const WorkPage: React.FC<WorkPageProps> = ({
           </div>
 
           {/* Private Walkthrough Note */}
-          <Reveal className="mt-12">
+          <div className="mt-12">
             <SpotlightSurface
               spotColor="rgba(54, 250, 230, 0.14)"
               className="ga-glass-panel rounded-[22px] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
             >
               <div
-                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#52EEE1]/35 to-transparent pointer-events-none"
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#52EEE1]/35 light:via-[#06948A]/25 to-transparent pointer-events-none"
                 aria-hidden="true"
               />
               <div className="relative z-10 max-w-2xl">
                 <SectionEyebrow label="PORTFOLIO WALKTHROUGHS" />
-                <h3 className="mt-2.5 text-[22px] font-bold text-white">
+                <h3 className="mt-2.5 text-[22px] font-bold text-white light:text-[#082433]">
                   Looking for Examples in Your Industry?
                 </h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-[#C4DCE4]">
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[#C4DCE4] light:text-[#355464]">
                   Because client strategy, creative assets, and product architecture vary by business model, we share tailored examples directly during discovery conversations. Tell us what you are building and we will walk you through relevant work.
                 </p>
               </div>
@@ -212,7 +210,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
             </SpotlightSurface>
-          </Reveal>
+          </div>
         </div>
       </section>
 

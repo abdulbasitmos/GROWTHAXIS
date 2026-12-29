@@ -9,6 +9,7 @@ import { BookingPage } from './components/BookingPage';
 import { ContactPage } from './components/ContactPage';
 import { ActiveModal, InteractiveModals } from './components/InteractiveModals';
 import { NavKey, PackageId, ServiceId } from './data/siteContent';
+import { useTheme } from './utils/theme';
 
 interface RouteState {
   nav: NavKey;
@@ -69,6 +70,7 @@ const ROUTE_TITLES: Record<NavKey, string> = {
 export function App() {
   const [route, setRoute] = useState<RouteState>(() => parseHashRoute());
   const [modal, setModal] = useState<ActiveModal>(null);
+  const { isLight } = useTheme();
 
   useEffect(() => {
     const syncRoute = () => {
@@ -137,7 +139,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-[#021C29] text-white flex flex-col">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[var(--ga-bg-canvas)] text-[var(--ga-text-primary)] flex flex-col transition-colors duration-200">
       {/* Global Background Composition */}
       <div
         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -146,26 +148,30 @@ export function App() {
         {/* Subtle radially-masked architectural grid across upper canvas */}
         <div className="ga-bg-grid absolute inset-x-0 top-0 h-[760px]" />
 
-        {/* Upper Hero: Blurred Modern Dark Glass Office Photograph (Home Hero only) */}
+        {/* Upper Hero: Blurred Modern Glass Office Photograph (Home Hero only) */}
         {route.nav === 'home' && (
           <div className="absolute inset-x-0 top-0 h-[620px] xl:h-[660px]">
             <img
               src="/images/hero-bg-office.jpg"
               alt=""
-              className="w-full h-full object-cover object-center opacity-55 mix-blend-lighten"
+              className={`w-full h-full object-cover object-center ${
+                isLight ? 'opacity-[0.11]' : 'opacity-55 mix-blend-lighten'
+              }`}
             />
             <div
               className="absolute inset-0"
               style={{
-                background:
-                  'linear-gradient(90deg, #021C29 0%, rgba(2, 28, 41, 0.92) 34%, rgba(3, 30, 44, 0.48) 58%, rgba(2, 34, 48, 0.42) 82%, rgba(2, 28, 41, 0.65) 100%)',
+                background: isLight
+                  ? 'linear-gradient(90deg, #F4F9FB 0%, rgba(244, 249, 251, 0.92) 38%, rgba(235, 247, 248, 0.72) 72%, rgba(244, 249, 251, 0.88) 100%)'
+                  : 'linear-gradient(90deg, #021C29 0%, rgba(2, 28, 41, 0.92) 34%, rgba(3, 30, 44, 0.48) 58%, rgba(2, 34, 48, 0.42) 82%, rgba(2, 28, 41, 0.65) 100%)',
               }}
             />
             <div
               className="absolute inset-x-0 bottom-0 h-[210px]"
               style={{
-                background:
-                  'linear-gradient(to bottom, rgba(2, 28, 41, 0) 0%, #021C29 92%)',
+                background: isLight
+                  ? 'linear-gradient(to bottom, rgba(244, 249, 251, 0) 0%, #F4F9FB 92%)'
+                  : 'linear-gradient(to bottom, rgba(2, 28, 41, 0) 0%, #021C29 92%)',
               }}
             />
           </div>
@@ -177,7 +183,13 @@ export function App() {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className={`absolute right-0 top-0 w-[440px] sm:w-[560px] lg:w-[680px] xl:w-[760px] h-auto ${
-            route.nav === 'home' ? 'opacity-90' : 'opacity-45'
+            isLight
+              ? route.nav === 'home'
+                ? 'opacity-75'
+                : 'opacity-45'
+              : route.nav === 'home'
+              ? 'opacity-90'
+              : 'opacity-45'
           }`}
         >
           <defs>
@@ -189,9 +201,21 @@ export function App() {
               y2="520"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#05A49F" stopOpacity="0.62" />
-              <stop offset="55%" stopColor="#027D84" stopOpacity="0.46" />
-              <stop offset="100%" stopColor="#023648" stopOpacity="0.06" />
+              <stop
+                offset="0%"
+                stopColor={isLight ? '#0D9488' : '#05A49F'}
+                stopOpacity={isLight ? '0.18' : '0.62'}
+              />
+              <stop
+                offset="55%"
+                stopColor={isLight ? '#14B8A6' : '#027D84'}
+                stopOpacity={isLight ? '0.12' : '0.46'}
+              />
+              <stop
+                offset="100%"
+                stopColor={isLight ? '#99F6E4' : '#023648'}
+                stopOpacity="0.03"
+              />
             </linearGradient>
             <linearGradient
               id="rightRibbon2"
@@ -201,8 +225,16 @@ export function App() {
               y2="620"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#037B84" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#012A3C" stopOpacity="0.04" />
+              <stop
+                offset="0%"
+                stopColor={isLight ? '#14B8A6' : '#037B84'}
+                stopOpacity={isLight ? '0.11' : '0.34'}
+              />
+              <stop
+                offset="100%"
+                stopColor={isLight ? '#CCFBF1' : '#012A3C'}
+                stopOpacity="0.02"
+              />
             </linearGradient>
           </defs>
           <path
@@ -215,22 +247,31 @@ export function App() {
           />
         </svg>
 
-        {/* Ambient drifting aurora orbs */}
+        {/* Static radial ambient glows (zero blur-filter animation for smooth scrolling) */}
         <div
-          className="ga-aurora-orb hidden md:block absolute right-[64px] top-[96px] w-[380px] h-[380px] rounded-full blur-[96px]"
-          style={{ background: 'rgba(18, 198, 204, 0.24)' }}
+          className="hidden md:block absolute right-[20px] top-[40px] w-[520px] h-[520px] rounded-full"
+          style={{
+            background: isLight
+              ? 'radial-gradient(circle, rgba(20, 184, 166, 0.14) 0%, transparent 68%)'
+              : 'radial-gradient(circle, rgba(18, 198, 204, 0.18) 0%, transparent 68%)',
+          }}
         />
         <div
-          className="ga-aurora-orb-alt hidden lg:block absolute left-[-80px] top-[340px] w-[360px] h-[360px] rounded-full blur-[110px]"
-          style={{ background: 'rgba(22, 196, 124, 0.16)' }}
+          className="hidden lg:block absolute left-[-120px] top-[280px] w-[500px] h-[500px] rounded-full"
+          style={{
+            background: isLight
+              ? 'radial-gradient(circle, rgba(16, 185, 129, 0.10) 0%, transparent 68%)'
+              : 'radial-gradient(circle, rgba(22, 196, 124, 0.12) 0%, transparent 68%)',
+          }}
         />
 
         {/* Lower Page Background Wash */}
         <div
           className="absolute inset-x-0 top-[620px] bottom-0"
           style={{
-            background:
-              'linear-gradient(180deg, #021C29 0%, #02202E 58%, #042433 100%)',
+            background: isLight
+              ? 'linear-gradient(180deg, #F4F9FB 0%, #EDF5F8 58%, #E5F1F5 100%)'
+              : 'linear-gradient(180deg, #021C29 0%, #02202E 58%, #042433 100%)',
           }}
         />
       </div>

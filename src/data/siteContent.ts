@@ -89,8 +89,8 @@ export const SERVICES: ServiceItem[] = [
     image: '/images/card-social-phone.jpg',
     imageAlt: 'Smartphone displaying social media platforms and engagement notifications',
     theme: 'social',
-    linkColor: '#56ECE3',
-    borderColor: 'rgba(65, 198, 192, 0.45)',
+    linkColor: 'var(--ga-theme-social-link)',
+    borderColor: 'var(--ga-theme-social-border)',
     highlights: [
       'Cross-platform content strategy tailored to your audience across Instagram, TikTok, LinkedIn, Facebook, and YouTube.',
       'Consistent short-form video, visual storytelling, and active community engagement aligned with your brand voice.',
@@ -115,8 +115,8 @@ export const SERVICES: ServiceItem[] = [
     image: '/images/card-web-laptop.jpg',
     imageAlt: 'Laptop displaying modern syntax-highlighted application code',
     theme: 'web',
-    linkColor: '#64F0E8',
-    borderColor: 'rgba(116, 114, 240, 0.48)',
+    linkColor: 'var(--ga-theme-web-cyan-link)',
+    borderColor: 'var(--ga-theme-web-border)',
     highlights: [
       'Responsive websites, custom web applications, and mobile apps designed around user clarity and conversion.',
       'Clean, maintainable engineering focused on page speed, accessibility, and technical SEO foundations.',
@@ -141,8 +141,8 @@ export const SERVICES: ServiceItem[] = [
     image: '/images/card-growth-target.jpg',
     imageAlt: '3D bullseye target hit by an arrow alongside ascending teal growth bars',
     theme: 'growth',
-    linkColor: '#F8D477',
-    borderColor: 'rgba(218, 174, 96, 0.5)',
+    linkColor: 'var(--ga-theme-growth-link)',
+    borderColor: 'var(--ga-theme-growth-border)',
     highlights: [
       'Coordinated digital strategy connecting brand messaging, landing experiences, and customer acquisition.',
       'Conversion rate improvements, retention workflows, and practical attribution tracking across channels.',
@@ -216,8 +216,8 @@ export const ABOUT_PILLARS = [
     description:
       'We audit existing channels, understand your customers, and define realistic priorities before building.',
     theme: 'social' as BrandTheme,
-    linkColor: '#56ECE3',
-    borderColor: 'rgba(65, 198, 192, 0.42)',
+    linkColor: 'var(--ga-theme-social-link)',
+    borderColor: 'var(--ga-theme-social-border)',
   },
   {
     label: 'Create',
@@ -225,8 +225,8 @@ export const ABOUT_PILLARS = [
     description:
       'From brand content to custom websites and mobile apps, we focus on clean execution and thoughtful user experience.',
     theme: 'web' as BrandTheme,
-    linkColor: '#9B94FF',
-    borderColor: 'rgba(116, 114, 240, 0.42)',
+    linkColor: 'var(--ga-theme-web-link)',
+    borderColor: 'var(--ga-theme-web-border)',
   },
   {
     label: 'Grow',
@@ -234,8 +234,8 @@ export const ABOUT_PILLARS = [
     description:
       'We monitor real performance, improve conversion paths, and help your digital presence mature alongside your business.',
     theme: 'growth' as BrandTheme,
-    linkColor: '#F8D477',
-    borderColor: 'rgba(218, 174, 96, 0.45)',
+    linkColor: 'var(--ga-theme-growth-link)',
+    borderColor: 'var(--ga-theme-growth-border)',
   },
 ];
 
@@ -265,8 +265,8 @@ export const WORK_SCOPES: WorkScopeItem[] = [
     category: 'Social Media Management',
     serviceId: 'social-media',
     theme: 'social',
-    linkColor: '#56ECE3',
-    borderColor: 'rgba(65, 198, 192, 0.4)',
+    linkColor: 'var(--ga-theme-social-link)',
+    borderColor: 'var(--ga-theme-social-border)',
     description:
       'Structured content calendars, short-form video production, and paid social funnels designed to attract and engage the right audience.',
     outputs: [
@@ -281,8 +281,8 @@ export const WORK_SCOPES: WorkScopeItem[] = [
     category: 'Web & App Development',
     serviceId: 'web-app',
     theme: 'web',
-    linkColor: '#9B94FF',
-    borderColor: 'rgba(116, 114, 240, 0.42)',
+    linkColor: 'var(--ga-theme-web-link)',
+    borderColor: 'var(--ga-theme-web-border)',
     description:
       'Fast, mobile-first websites, web applications, and cross-platform mobile apps engineered to represent your brand and simplify user actions.',
     outputs: [
@@ -297,8 +297,8 @@ export const WORK_SCOPES: WorkScopeItem[] = [
     category: 'Business Growth Solutions',
     serviceId: 'business-growth',
     theme: 'growth',
-    linkColor: '#F8D477',
-    borderColor: 'rgba(218, 174, 96, 0.42)',
+    linkColor: 'var(--ga-theme-growth-link)',
+    borderColor: 'var(--ga-theme-growth-border)',
     description:
       'Coordinated digital initiatives uniting audience acquisition, landing experience improvements, and streamlined customer follow-up.',
     outputs: [
@@ -346,8 +346,8 @@ export const BOOKING_PACKAGES: ServicePackage[] = [
     shortLabel: 'Grow Audience & Campaigns',
     serviceId: 'social-media',
     theme: 'social',
-    linkColor: '#56ECE3',
-    borderColor: 'rgba(65, 198, 192, 0.45)',
+    linkColor: 'var(--ga-theme-social-link)',
+    borderColor: 'var(--ga-theme-social-border)',
     bestFor:
       'Businesses focused on consistent brand content, community engagement, and digital marketing.',
     description:
@@ -365,8 +365,8 @@ export const BOOKING_PACKAGES: ServicePackage[] = [
     shortLabel: 'Launch or Redesign a Website',
     serviceId: 'web-app',
     theme: 'web',
-    linkColor: '#64F0E8',
-    borderColor: 'rgba(116, 114, 240, 0.48)',
+    linkColor: 'var(--ga-theme-web-cyan-link)',
+    borderColor: 'var(--ga-theme-web-border)',
     bestFor:
       'Businesses ready for a modern, responsive website engineered to convert visitors into customers.',
     description:
@@ -384,8 +384,8 @@ export const BOOKING_PACKAGES: ServicePackage[] = [
     shortLabel: 'Build a Custom App or Platform',
     serviceId: 'web-app',
     theme: 'web',
-    linkColor: '#9B94FF',
-    borderColor: 'rgba(130, 120, 255, 0.5)',
+    linkColor: 'var(--ga-theme-web-link)',
+    borderColor: 'var(--ga-theme-web-border)',
     bestFor:
       'Teams launching custom web portals, interactive booking or storefront platforms, or mobile apps.',
     description:
@@ -403,8 +403,8 @@ export const BOOKING_PACKAGES: ServicePackage[] = [
     shortLabel: 'Full Strategy + Web + Marketing',
     serviceId: 'business-growth',
     theme: 'growth',
-    linkColor: '#F8D477',
-    borderColor: 'rgba(218, 174, 96, 0.5)',
+    linkColor: 'var(--ga-theme-growth-link)',
+    borderColor: 'var(--ga-theme-growth-border)',
     bestFor:
       'Organizations seeking one coordinated digital partner uniting strategy, web/app builds, and marketing.',
     description:

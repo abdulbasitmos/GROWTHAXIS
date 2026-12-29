@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { useTheme } from '../utils/theme';
 
 interface BusinessGrowthWidgetProps {
   title?: string;
@@ -17,6 +18,7 @@ export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
   className = '',
 }) => {
   const uid = useId().replace(/:/g, '');
+  const { isLight } = useTheme();
   const barGradId = `holoBarGrad_${uid}`;
   const lineGradId = `holoLineGrad_${uid}`;
   const glowFilterId = `holoLineGlow_${uid}`;
@@ -33,11 +35,11 @@ export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
       aria-hidden="true"
     >
       <div className="flex items-center justify-between gap-2 mb-1">
-        <div className="text-[16px] xl:text-[17.5px] font-medium tracking-[-0.01em] text-[#F1FAFC]">
+        <div className="text-[16px] xl:text-[17.5px] font-medium light:font-semibold tracking-[-0.01em] text-[#F1FAFC] light:text-[#082433]">
           {title}
         </div>
         {badgeText && (
-          <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#36FAE6]/20 border border-[#36FAE6]/45 text-[#66FDF2]">
+          <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#36FAE6]/20 border border-[#36FAE6]/45 text-[#66FDF2] light:bg-[#06948A]/12 light:border-[#06948A]/30 light:text-[#057D74]">
             {badgeText}
           </span>
         )}
@@ -51,16 +53,16 @@ export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
       >
         <defs>
           <linearGradient id={barGradId} x1="0" y1="34" x2="0" y2="122" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#35E9F0" stopOpacity="0.96" />
-            <stop offset="55%" stopColor="#189FC7" stopOpacity="0.88" />
-            <stop offset="100%" stopColor="#0C5D8B" stopOpacity="0.78" />
+            <stop offset="0%" stopColor={isLight ? '#0D9488' : '#35E9F0'} stopOpacity="0.96" />
+            <stop offset="55%" stopColor={isLight ? '#0E7490' : '#189FC7'} stopOpacity="0.88" />
+            <stop offset="100%" stopColor={isLight ? '#155E75' : '#0C5D8B'} stopOpacity="0.82" />
           </linearGradient>
           <linearGradient id={lineGradId} x1="12" y1="88" x2="184" y2="8" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#35D7E4" />
-            <stop offset="100%" stopColor="#65FDF2" />
+            <stop offset="0%" stopColor={isLight ? '#059669' : '#35D7E4'} />
+            <stop offset="100%" stopColor={isLight ? '#047857' : '#65FDF2'} />
           </linearGradient>
           <filter id={glowFilterId} x="-25%" y="-25%" width="150%" height="150%">
-            <feGaussianBlur stdDeviation="2.6" result="blur" />
+            <feGaussianBlur stdDeviation={isLight ? '1.2' : '2.6'} result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -68,13 +70,13 @@ export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
           </filter>
         </defs>
 
-        {/* Subtle horizontal faint guide baseline */}
+        {/* Subtle horizontal guide baseline */}
         <line
           x1="10"
           y1="122"
           x2="182"
           y2="122"
-          stroke="#5CECF2"
+          stroke={isLight ? '#0D9488' : '#5CECF2'}
           strokeOpacity="0.28"
           strokeWidth="1"
         />
@@ -90,12 +92,12 @@ export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
             rx="2"
             fill={`url(#${barGradId})`}
             className="ga-bar-rise"
-            style={{ animationDelay: `${360 + idx * 75}ms` }}
+            style={{ animationDelay: `${300 + idx * 65}ms` }}
           />
         ))}
 
-        {/* Jagged Upward Growth Line + Arrowhead + subtle tip pulse */}
-        <g filter={`url(#${glowFilterId})`}>
+        {/* Jagged Upward Growth Line + Arrowhead */}
+        <g filter={isLight ? undefined : `url(#${glowFilterId})`}>
           <path
             d="M14 84L52 67L76 71L106 46L128 44L174 11"
             pathLength={1}
@@ -109,12 +111,12 @@ export const BusinessGrowthWidget: React.FC<BusinessGrowthWidgetProps> = ({
             cx="176"
             cy="10"
             r="5"
-            fill="#60FCF1"
+            fill={isLight ? '#059669' : '#60FCF1'}
             className="ga-tip-ping"
           />
           <path
             d="M164 6.5L184 5L177 22.5L172.8 14.3L164 6.5Z"
-            fill="#60FCF1"
+            fill={isLight ? '#059669' : '#60FCF1'}
             className="ga-arrow-pop"
           />
         </g>

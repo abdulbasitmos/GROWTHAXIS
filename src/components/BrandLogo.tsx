@@ -6,15 +6,14 @@ interface BrandMarkProps {
 
 /**
  * Exact GROWTHAXIS G + upward growth arrow emblem preserving the original brand colors
- * (#091E31 deep navy G and #143941 -> #428282 teal growth arrow) on a crisp light emblem tile
- * so the dark mark stays sharp across the #021C29 dark canvas.
+ * (#091E31 deep navy G and #143941 -> #428282 teal growth arrow) on a crisp light emblem tile.
  */
 export const BrandMark: React.FC<BrandMarkProps> = ({
   className = 'w-[42px] h-[42px] sm:w-[44px] sm:h-[44px]',
 }) => {
   return (
     <span
-      className={`inline-flex items-center justify-center rounded-[11px] bg-gradient-to-br from-white via-[#F1FAFC] to-[#DDF0F5] border border-[#4AE6D8]/45 shadow-[0_6px_20px_rgba(0,12,20,0.42),0_0_18px_rgba(54,250,230,0.14)] shrink-0 transition-transform duration-200 group-hover:scale-[1.03] ${className}`}
+      className={`inline-flex items-center justify-center rounded-[11px] bg-gradient-to-br from-white via-[#F1FAFC] to-[#DDF0F5] border border-[#4AE6D8]/45 shadow-[0_6px_20px_rgba(0,12,20,0.42),0_0_18px_rgba(54,250,230,0.14)] light:border-[#0B4256]/15 light:shadow-[0_4px_14px_rgba(8,42,58,0.10)] shrink-0 transition-transform duration-200 group-hover:scale-[1.03] ${className}`}
       aria-hidden="true"
     >
       <svg
@@ -74,19 +73,19 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ onClick }) => {
           onClick();
         }
       }}
-      className="group inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36FAE6] rounded-lg"
+      className="group inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ga-cyan-bright)] rounded-lg"
       aria-label="GrowthAxis Home"
     >
       <BrandMark />
 
       {/* Wordmark & Tagline */}
       <div className="flex flex-col items-center leading-none">
-        <span className="text-[21px] sm:text-[24px] font-extrabold tracking-[0.045em] text-white leading-none">
+        <span className="text-[21px] sm:text-[24px] font-extrabold tracking-[0.045em] text-white light:text-[#082433] leading-none">
           GROWTHAXIS
         </span>
-        <span className="mt-[4px] text-[10.5px] sm:text-[11.5px] font-medium tracking-[0.045em] text-[#32DEC9] whitespace-nowrap">
-          Plan <span className="mx-0.5 text-[#36FAE6]">•</span> Create{' '}
-          <span className="mx-0.5 text-[#36FAE6]">•</span> Grow
+        <span className="mt-[4px] text-[10.5px] sm:text-[11.5px] font-medium tracking-[0.045em] text-[#32DEC9] light:text-[#057D74] whitespace-nowrap">
+          Plan <span className="mx-0.5 text-[#36FAE6] light:text-[#10B981]">•</span> Create{' '}
+          <span className="mx-0.5 text-[#36FAE6] light:text-[#10B981]">•</span> Grow
         </span>
       </div>
     </a>

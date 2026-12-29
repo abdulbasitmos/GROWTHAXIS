@@ -2,7 +2,8 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SERVICES, ServiceId } from '../data/siteContent';
 import { CodeBracketsIcon, GrowthChartIcon, SocialChatHeartIcon } from './Icons';
-import { Reveal, SpotlightSurface } from './MotionPrimitives';
+import { SpotlightSurface } from './MotionPrimitives';
+import { useTheme } from '../utils/theme';
 
 interface ServiceCardsProps {
   onSelectService: (id: ServiceId) => void;
@@ -19,7 +20,18 @@ const renderServiceIcon = (theme: 'social' | 'web' | 'growth') => {
   }
 };
 
-const cardOverlayGradient = (theme: 'social' | 'web' | 'growth') => {
+const cardOverlayGradient = (theme: 'social' | 'web' | 'growth', isLight: boolean) => {
+  if (isLight) {
+    switch (theme) {
+      case 'social':
+        return 'linear-gradient(96deg, #FFFFFF 0%, rgba(255, 255, 255, 0.98) 45%, rgba(242, 251, 250, 0.88) 58%, rgba(16, 86, 90, 0.14) 76%, rgba(8, 42, 52, 0.04) 100%)';
+      case 'web':
+        return 'linear-gradient(96deg, #FFFFFF 0%, rgba(255, 255, 255, 0.98) 45%, rgba(245, 245, 255, 0.88) 58%, rgba(45, 36, 122, 0.14) 76%, rgba(20, 22, 64, 0.04) 100%)';
+      case 'growth':
+        return 'linear-gradient(96deg, #FFFFFF 0%, rgba(255, 255, 255, 0.98) 45%, rgba(255, 250, 242, 0.88) 58%, rgba(112, 70, 20, 0.14) 76%, rgba(52, 34, 16, 0.04) 100%)';
+    }
+  }
+
   switch (theme) {
     case 'social':
       return 'linear-gradient(96deg, rgba(4, 26, 39, 0.94) 0%, rgba(5, 31, 44, 0.84) 44%, rgba(12, 92, 96, 0.24) 68%, rgba(44, 198, 188, 0.16) 100%)';
@@ -33,11 +45,11 @@ const cardOverlayGradient = (theme: 'social' | 'web' | 'growth') => {
 const cardHoverGlow = (theme: 'social' | 'web' | 'growth') => {
   switch (theme) {
     case 'social':
-      return 'hover:shadow-[0_24px_54px_rgba(32,190,182,0.28)]';
+      return 'hover:shadow-[0_24px_54px_rgba(32,190,182,0.28)] light:hover:shadow-[0_22px_48px_rgba(6,148,138,0.16)]';
     case 'web':
-      return 'hover:shadow-[0_24px_54px_rgba(92,68,236,0.32)]';
+      return 'hover:shadow-[0_24px_54px_rgba(92,68,236,0.32)] light:hover:shadow-[0_22px_48px_rgba(79,70,229,0.16)]';
     case 'growth':
-      return 'hover:shadow-[0_24px_54px_rgba(208,144,54,0.28)]';
+      return 'hover:shadow-[0_24px_54px_rgba(208,144,54,0.28)] light:hover:shadow-[0_22px_48px_rgba(180,105,14,0.16)]';
   }
 };
 
@@ -53,6 +65,8 @@ const cardSpotColor = (theme: 'social' | 'web' | 'growth') => {
 };
 
 export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) => {
+  const { isLight } = useTheme();
+
   return (
     <section
       id="services"
@@ -63,10 +77,8 @@ export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) =
         {SERVICES.map((service, idx) => {
           const isSingleLineTitle = service.titleLines.length === 1;
           return (
-            <Reveal
+            <div
               key={service.id}
-              delay={idx * 110}
-              variant="scale"
               className={idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''}
             >
               <SpotlightSurface
@@ -74,7 +86,7 @@ export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) =
                 spotColor={cardSpotColor(service.theme)}
                 onClick={() => onSelectService(service.id)}
                 style={{ borderColor: service.borderColor }}
-                className={`ga-service-card group relative rounded-[22px] border overflow-hidden min-h-[252px] sm:min-h-[260px] lg:min-h-[266px] xl:h-[268px] cursor-pointer shadow-[0_16px_42px_rgba(0,10,18,0.45)] ${cardHoverGlow(
+                className={`ga-service-card group relative rounded-[22px] border overflow-hidden min-h-[252px] sm:min-h-[260px] lg:min-h-[266px] xl:h-[268px] cursor-pointer bg-[#041A27] light:bg-white shadow-[0_16px_42px_rgba(0,10,18,0.45)] light:shadow-[0_14px_34px_rgba(8,42,58,0.08)] ${cardHoverGlow(
                   service.theme
                 )}`}
               >
@@ -86,11 +98,14 @@ export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) =
                   loading="eager"
                 />
 
-                {/* Extra bright teal-emerald sweep glow on Card 1 */}
-                {service.theme === 'social' && (
+                {/* Static teal sweep glow on Card 1 */}
+                {service.theme === 'social' && !isLight && (
                   <div
-                    className="ga-aurora-orb absolute -right-8 -top-10 w-[260px] h-[260px] rounded-full blur-[46px] pointer-events-none"
-                    style={{ background: 'rgba(42, 206, 196, 0.28)' }}
+                    className="absolute -right-12 -top-14 w-[320px] h-[320px] rounded-full pointer-events-none"
+                    style={{
+                      background:
+                        'radial-gradient(circle, rgba(42, 206, 196, 0.24) 0%, transparent 68%)',
+                    }}
                     aria-hidden="true"
                   />
                 )}
@@ -98,13 +113,13 @@ export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) =
                 {/* Directional tonal gradient ensuring crisp readability on left */}
                 <div
                   className="absolute inset-0 pointer-events-none"
-                  style={{ background: cardOverlayGradient(service.theme) }}
+                  style={{ background: cardOverlayGradient(service.theme, isLight) }}
                   aria-hidden="true"
                 />
 
                 {/* Subtle top specular edge */}
                 <div
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-white/10 via-white/35 to-white/10 pointer-events-none"
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-white/10 via-white/35 to-white/10 light:from-transparent light:via-[#06948A]/25 light:to-transparent pointer-events-none"
                   aria-hidden="true"
                 />
 
@@ -116,7 +131,7 @@ export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) =
                     </div>
 
                     <h2
-                      className={`text-[18.5px] sm:text-[19.5px] lg:text-[18px] xl:text-[19px] min-[1420px]:text-[21px] font-bold leading-[1.2] tracking-[-0.015em] text-white ${
+                      className={`text-[18.5px] sm:text-[19.5px] lg:text-[18px] xl:text-[19px] min-[1420px]:text-[21px] font-bold leading-[1.2] tracking-[-0.015em] text-white light:text-[#082433] ${
                         isSingleLineTitle
                           ? 'max-w-[58%] sm:max-w-[58%] lg:max-w-[60%] min-[1420px]:max-w-none min-[1420px]:whitespace-nowrap'
                           : 'max-w-[58%]'
@@ -129,7 +144,7 @@ export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) =
                       ))}
                     </h2>
 
-                    <p className="mt-2.5 max-w-[56%] sm:max-w-[56%] md:max-w-[55%] lg:max-w-[58%] min-[1420px]:max-w-[60%] text-[13px] sm:text-[13.5px] lg:text-[12.8px] xl:text-[13.2px] min-[1420px]:text-[14.2px] leading-[1.45] text-[#D4E3E9] font-normal">
+                    <p className="mt-2.5 max-w-[56%] sm:max-w-[56%] md:max-w-[55%] lg:max-w-[58%] min-[1420px]:max-w-[60%] text-[13px] sm:text-[13.5px] lg:text-[12.8px] xl:text-[13.2px] min-[1420px]:text-[14.2px] leading-[1.45] text-[#D4E3E9] light:text-[#355464] font-normal">
                       {service.description}
                     </p>
                   </div>
@@ -142,7 +157,7 @@ export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) =
                         onSelectService(service.id);
                       }}
                       style={{ color: service.linkColor }}
-                      className="inline-flex items-center gap-2 text-[14.5px] xl:text-[15.5px] font-medium tracking-[0.005em] cursor-pointer focus:outline-none focus-visible:underline"
+                      className="inline-flex items-center gap-2 text-[14.5px] xl:text-[15.5px] font-medium light:font-semibold tracking-[0.005em] cursor-pointer focus:outline-none focus-visible:underline"
                     >
                       <span>Learn More</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-250 group-hover:translate-x-1.5" />
@@ -150,7 +165,7 @@ export const ServiceCards: React.FC<ServiceCardsProps> = ({ onSelectService }) =
                   </div>
                 </div>
               </SpotlightSurface>
-            </Reveal>
+            </div>
           );
         })}
       </div>

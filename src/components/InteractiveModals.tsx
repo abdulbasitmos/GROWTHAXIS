@@ -62,18 +62,18 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="ga-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#01121B]/82 backdrop-blur-md"
+      className="ga-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#01121B]/82 light:bg-[#082433]/45 backdrop-blur-md"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="ga-modal-panel relative w-full max-w-[600px] max-h-[88vh] overflow-y-auto rounded-[24px] border border-[#4AECE0]/35 bg-gradient-to-b from-[#062B3D] to-[#031B28] p-6 sm:p-8 shadow-[0_28px_80px_rgba(0,0,0,0.75),0_0_40px_rgba(54,250,230,0.08)] text-white"
+        className="ga-modal-panel relative w-full max-w-[600px] max-h-[88vh] overflow-y-auto rounded-[24px] border border-[#4AECE0]/35 bg-gradient-to-b from-[#062B3D] to-[#031B28] p-6 sm:p-8 shadow-[0_28px_80px_rgba(0,0,0,0.75),0_0_40px_rgba(54,250,230,0.08)] text-white light:border-[#0B4256]/15 light:from-white light:to-[#F8FBFD] light:text-[#082433] light:shadow-[0_28px_72px_rgba(8,42,58,0.22)]"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute top-5 right-5 w-9 h-9 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] flex items-center justify-center text-[#D6E8EE] hover:text-white transition-colors cursor-pointer"
+          className="absolute top-5 right-5 w-9 h-9 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] flex items-center justify-center text-[#D6E8EE] hover:text-white light:border-[#0B4256]/15 light:bg-[#F4F9FB] light:text-[#335364] light:hover:bg-[#E5EFF4] light:hover:text-[#082433] transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -81,16 +81,16 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
         {/* WhatsApp Launcher Modal */}
         {modal.type === 'whatsapp' && (
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#16C47C]/15 border border-[#16C47C]/35 text-[#4DF2A9] text-xs font-semibold tracking-wide uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#16C47C]/15 border border-[#16C47C]/35 text-[#4DF2A9] light:bg-[#10B981]/12 light:border-[#10B981]/30 light:text-[#057A4B] text-xs font-semibold tracking-wide uppercase">
               <WhatsAppIcon className="w-3.5 h-3.5" />
               Direct GrowthAxis Concierge
             </div>
             <h3 className="mt-3 text-2xl font-bold tracking-tight">
               Chat with GrowthAxis on WhatsApp
             </h3>
-            <p className="mt-1.5 text-sm text-[#B8D2DC]">
+            <p className="mt-1.5 text-sm text-[#B8D2DC] light:text-[#355464]">
               Pick a quick topic or customize your message to connect directly with our team on{' '}
-              <span className="text-[#98FCF3] font-medium">
+              <span className="text-[#98FCF3] light:text-[#057D74] font-medium">
                 {WHATSAPP_DISPLAY_NUMBER}
               </span>
               .
@@ -104,8 +104,8 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
                   onClick={() => setMessage(preset)}
                   className={`text-left text-xs sm:text-[13px] px-3 py-2 rounded-xl border transition-colors cursor-pointer ${
                     message === preset
-                      ? 'border-[#36FAE6] bg-[#36FAE6]/15 text-[#98FCF3]'
-                      : 'border-white/12 bg-white/[0.04] text-[#D2E4EA] hover:border-white/30'
+                      ? 'border-[#36FAE6] bg-[#36FAE6]/15 text-[#98FCF3] light:border-[#06897F] light:bg-[#E5F7F5] light:text-[#046C64]'
+                      : 'border-white/12 bg-white/[0.04] text-[#D2E4EA] hover:border-white/30 light:border-[#0B4256]/15 light:bg-[#F4F9FB] light:text-[#2C4D5D] light:hover:border-[#0B4256]/35'
                   }`}
                 >
                   {preset}
@@ -114,14 +114,14 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
             </div>
 
             <label className="block mt-5">
-              <span className="text-xs font-medium uppercase tracking-wider text-[#8FC5D2]">
+              <span className="text-xs font-medium uppercase tracking-wider text-[#8FC5D2] light:text-[#3A5B6B]">
                 Your Message
               </span>
               <textarea
                 rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="ga-input mt-2 w-full rounded-xl border border-white/15 bg-[#021722] px-4 py-3 text-sm text-white placeholder-[#6D8D99]"
+                className="ga-input mt-2 w-full rounded-xl border border-white/15 bg-[#021722] px-4 py-3 text-sm text-white placeholder-[#6D8D99] light:border-[#0B4256]/18 light:bg-[#F8FBFD] light:text-[#082433] light:placeholder-[#7A98A6]"
               />
             </label>
 
@@ -129,12 +129,14 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A9CAD6] hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A9CAD6] hover:text-white light:text-[#4B6B7B] light:hover:text-[#082433] cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[#36FAE6]" />
-                    <span className="text-[#36FAE6]">Message copied!</span>
+                    <Check className="w-3.5 h-3.5 text-[#36FAE6] light:text-[#057D74]" />
+                    <span className="text-[#36FAE6] light:text-[#057D74]">
+                      Message copied!
+                    </span>
                   </>
                 ) : (
                   <>
@@ -148,7 +150,7 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-full text-sm text-[#B8D2DC] hover:text-white cursor-pointer"
+                  className="px-4 py-2.5 rounded-full text-sm text-[#B8D2DC] hover:text-white light:text-[#4B6B7B] light:hover:text-[#082433] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -170,29 +172,33 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
         {/* Watch Our Story Modal */}
         {modal.type === 'story' && (
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#36FAE6]/12 border border-[#36FAE6]/30 text-[#66F4E7] text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#36FAE6]/12 border border-[#36FAE6]/30 text-[#66F4E7] light:bg-[#E5F7F5] light:border-[#06948A]/28 light:text-[#057D74] text-xs font-semibold uppercase tracking-wider">
               <Play className="w-3.5 h-3.5 fill-current" />
               About GrowthAxis
             </div>
             <h3 className="mt-3 text-2xl font-bold tracking-tight">
               Plan · Create · Grow — Our Story
             </h3>
-            <p className="mt-1.5 text-sm text-[#C1D8E0]">
+            <p className="mt-1.5 text-sm text-[#C1D8E0] light:text-[#355464]">
               How GrowthAxis helps businesses address digital challenges with coordinated strategy and execution.
             </p>
 
             {/* Clean Story Stage */}
-            <div className="mt-5 relative rounded-2xl overflow-hidden border border-[#36FAE6]/25 py-10 px-6 bg-[#021621] flex flex-col items-center justify-center text-center">
+            <div className="mt-5 relative rounded-2xl overflow-hidden border border-[#36FAE6]/25 py-10 px-6 bg-[#021621] light:border-[#06948A]/24 light:bg-[#F0F7F9] flex flex-col items-center justify-center text-center">
               <img
                 src="/images/hero-bg-office.jpg"
                 alt=""
-                className="absolute inset-0 w-full h-full object-cover opacity-40"
+                className="absolute inset-0 w-full h-full object-cover opacity-40 light:opacity-[0.12]"
+              />
+              <div
+                className="hidden light:block absolute inset-0 bg-gradient-to-b from-white/75 to-[#EAF5F6]/85"
+                aria-hidden="true"
               />
               <div className="relative z-10 max-w-md">
                 <div className="mx-auto mb-4 flex justify-center">
                   <BrandMark className="w-12 h-12" />
                 </div>
-                <p className="text-lg font-bold text-white leading-relaxed">
+                <p className="text-lg font-bold text-white light:text-[#082433] leading-relaxed">
                   “Every business has untapped digital potential — our focus is unlocking it with clear strategy, modern engineering, and dedicated execution.”
                 </p>
               </div>

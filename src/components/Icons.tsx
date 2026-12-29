@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTheme } from '../utils/theme';
 
 interface IconProps {
   className?: string;
@@ -27,109 +28,118 @@ export const WhatsAppIcon: React.FC<IconProps> = ({ className = 'w-5 h-5' }) => 
   </svg>
 );
 
-/** Card 1 Icon: Luminous cyan double speech bubble with heart */
-export const SocialChatHeartIcon: React.FC<IconProps> = ({ className = 'w-11 h-11' }) => (
-  <svg
-    viewBox="0 0 48 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-hidden="true"
-  >
-    {/* Back subtle bubble */}
-    <path
-      d="M11 26.5V16.5C11 13.46 13.46 11 16.5 11H33.5C36.54 11 39 13.46 39 16.5V27.5C39 30.54 36.54 33 33.5 33H21.2L14.5 37.5V33H13.5C12.12 33 11 31.88 11 30.5"
-      fill="#104954"
-      fillOpacity="0.65"
-      stroke="#5DF7ED"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    {/* Front left overlapping bubble shadow */}
-    <path
-      d="M7 18.5C7 16.01 9.01 14 11.5 14H15"
-      stroke="#3EDFD5"
-      strokeWidth="2.1"
-      strokeLinecap="round"
-    />
-    <path
-      d="M7 18.5V30.5C7 32.99 9.01 35 11.5 35H12.5V39.5L17.8 35"
-      stroke="#3EDFD5"
-      strokeWidth="2.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      opacity="0.72"
-    />
-    {/* Heart inside main bubble */}
-    <path
-      d="M25 27.6C25 27.6 19.2 24.1 19.2 20.1C19.2 18.25 20.62 16.8 22.38 16.8C23.48 16.8 24.44 17.38 25 18.28C25.56 17.38 26.52 16.8 27.62 16.8C29.38 16.8 30.8 18.25 30.8 20.1C30.8 24.1 25 27.6 25 27.6Z"
-      fill="#B9FFFF"
-    />
-  </svg>
-);
+/** Card 1 Icon: Teal double speech bubble with heart */
+export const SocialChatHeartIcon: React.FC<IconProps> = ({ className = 'w-11 h-11' }) => {
+  const { isLight } = useTheme();
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M11 26.5V16.5C11 13.46 13.46 11 16.5 11H33.5C36.54 11 39 13.46 39 16.5V27.5C39 30.54 36.54 33 33.5 33H21.2L14.5 37.5V33H13.5C12.12 33 11 31.88 11 30.5"
+        fill={isLight ? '#CCFBF1' : '#104954'}
+        fillOpacity={isLight ? '0.85' : '0.65'}
+        stroke={isLight ? '#058C82' : '#5DF7ED'}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7 18.5C7 16.01 9.01 14 11.5 14H15"
+        stroke={isLight ? '#0D9488' : '#3EDFD5'}
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M7 18.5V30.5C7 32.99 9.01 35 11.5 35H12.5V39.5L17.8 35"
+        stroke={isLight ? '#0D9488' : '#3EDFD5'}
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.72"
+      />
+      <path
+        d="M25 27.6C25 27.6 19.2 24.1 19.2 20.1C19.2 18.25 20.62 16.8 22.38 16.8C23.48 16.8 24.44 17.38 25 18.28C25.56 17.38 26.52 16.8 27.62 16.8C29.38 16.8 30.8 18.25 30.8 20.1C30.8 24.1 25 27.6 25 27.6Z"
+        fill={isLight ? '#04786F' : '#B9FFFF'}
+      />
+    </svg>
+  );
+};
 
-/** Card 2 Icon: Bold periwinkle-violet code brackets </> */
-export const CodeBracketsIcon: React.FC<IconProps> = ({ className = 'w-11 h-11' }) => (
-  <svg
-    viewBox="0 0 48 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-hidden="true"
-  >
-    <path
-      d="M16.5 16L8 24L16.5 32"
-      stroke="#7C6CFF"
-      strokeWidth="3.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M31.5 16L40 24L31.5 32"
-      stroke="#7C6CFF"
-      strokeWidth="3.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M27.2 12.5L20.8 35.5"
-      stroke="#9184FF"
-      strokeWidth="3.4"
-      strokeLinecap="round"
-    />
-  </svg>
-);
+/** Card 2 Icon: Bold periwinkle/indigo code brackets </> */
+export const CodeBracketsIcon: React.FC<IconProps> = ({ className = 'w-11 h-11' }) => {
+  const { isLight } = useTheme();
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M16.5 16L8 24L16.5 32"
+        stroke={isLight ? '#4F46E5' : '#7C6CFF'}
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M31.5 16L40 24L31.5 32"
+        stroke={isLight ? '#4F46E5' : '#7C6CFF'}
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M27.2 12.5L20.8 35.5"
+        stroke={isLight ? '#6366F1' : '#9184FF'}
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+};
 
 /** Card 3 Icon: Warm golden-amber ascending bar chart with trend arrow */
-export const GrowthChartIcon: React.FC<IconProps> = ({ className = 'w-11 h-11' }) => (
-  <svg
-    viewBox="0 0 48 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-hidden="true"
-  >
-    <rect x="8.5" y="29" width="5.5" height="9.5" rx="1.2" fill="#F8CD6B" />
-    <rect x="17" y="24.5" width="5.5" height="14" rx="1.2" fill="#F8CD6B" />
-    <rect x="25.5" y="20" width="5.5" height="18.5" rx="1.2" fill="#F8CD6B" />
-    <rect x="34" y="15" width="5.5" height="23.5" rx="1.2" fill="#FAD984" />
-    <path
-      d="M9.5 22.5L18.5 16.2L24.5 18.8L37.5 9.2"
-      stroke="#FCE094"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M31.8 8.8H38V15"
-      stroke="#FCE094"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+export const GrowthChartIcon: React.FC<IconProps> = ({ className = 'w-11 h-11' }) => {
+  const { isLight } = useTheme();
+  const barColor = isLight ? '#D97706' : '#F8CD6B';
+  const topBarColor = isLight ? '#B45309' : '#FAD984';
+  const lineColor = isLight ? '#B45309' : '#FCE094';
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="8.5" y="29" width="5.5" height="9.5" rx="1.2" fill={barColor} />
+      <rect x="17" y="24.5" width="5.5" height="14" rx="1.2" fill={barColor} />
+      <rect x="25.5" y="20" width="5.5" height="18.5" rx="1.2" fill={barColor} />
+      <rect x="34" y="15" width="5.5" height="23.5" rx="1.2" fill={topBarColor} />
+      <path
+        d="M9.5 22.5L18.5 16.2L24.5 18.8L37.5 9.2"
+        stroke={lineColor}
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M31.8 8.8H38V15"
+        stroke={lineColor}
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
 
 /** Approach Step 1: Magnifying glass */
 export const StepSearchIcon: React.FC<IconProps> = ({ className = 'w-8 h-8' }) => (
@@ -156,7 +166,6 @@ export const StepLightbulbIcon: React.FC<IconProps> = ({ className = 'w-8 h-8' }
     <path d="M15.4 30.4H20.6" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
     <path d="M18 16.5V22.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     <path d="M15.6 18.2L18 20L20.4 18.2" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-    {/* Rays */}
     <path d="M18 3.5V5.8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
     <path d="M27.3 7.3L25.6 9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
     <path d="M8.7 7.3L10.4 9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
@@ -166,22 +175,25 @@ export const StepLightbulbIcon: React.FC<IconProps> = ({ className = 'w-8 h-8' }
 );
 
 /** Approach Step 3: Launching rocket */
-export const StepRocketIcon: React.FC<IconProps> = ({ className = 'w-8 h-8' }) => (
-  <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M27.8 8.2C23.5 8.1 19 9.9 15.6 13.3L12.7 16.2L8.4 15.8L6 18.2L10.5 20.6L15.4 25.5L17.8 30L20.2 27.6L19.8 23.3L22.7 20.4C26.1 17 27.9 12.5 27.8 8.2Z"
-      fill="currentColor"
-    />
-    <circle cx="21.4" cy="14.6" r="2.2" fill="#054C62" />
-    <path
-      d="M11.6 24.4C9.5 25.2 8.2 27.2 8 29.3C10.1 29.1 12.1 27.8 12.9 25.7"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+export const StepRocketIcon: React.FC<IconProps> = ({ className = 'w-8 h-8' }) => {
+  const { isLight } = useTheme();
+  return (
+    <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M27.8 8.2C23.5 8.1 19 9.9 15.6 13.3L12.7 16.2L8.4 15.8L6 18.2L10.5 20.6L15.4 25.5L17.8 30L20.2 27.6L19.8 23.3L22.7 20.4C26.1 17 27.9 12.5 27.8 8.2Z"
+        fill="currentColor"
+      />
+      <circle cx="21.4" cy="14.6" r="2.2" fill={isLight ? '#E2F5F3' : '#054C62'} />
+      <path
+        d="M11.6 24.4C9.5 25.2 8.2 27.2 8 29.3C10.1 29.1 12.1 27.8 12.9 25.7"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
 
 /** Approach Step 4: Growing bar chart with upward arrow */
 export const StepBarGrowthIcon: React.FC<IconProps> = ({ className = 'w-8 h-8' }) => (

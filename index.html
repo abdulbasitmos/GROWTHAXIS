@@ -1,6 +1,5 @@
-
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +9,17 @@
       name="description"
       content="GrowthAxis is a digital growth agency identifying digital challenges and creating innovative solutions across Social Media Management, Web & App Development, and Business Growth Solutions."
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ga-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,7 +27,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#021C29] text-white antialiased selection:bg-[#36FAE6]/25 selection:text-[#36FAE6]">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

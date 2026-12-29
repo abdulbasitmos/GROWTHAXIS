@@ -1,22 +1,31 @@
 :root {
+  color-scheme: dark;
+
   /* Core Canvas & Surfaces */
   --ga-bg-canvas: #021c29;
   --ga-bg-canvas-mid: #011d28;
-  --ga-bg-canvas-bottom: #02222f;
+  --ga-bg-canvas-bottom: #042433;
   --ga-bg-footer: #01131d;
-  --ga-bg-surface-glass: rgba(5, 38, 54, 0.78);
-  --ga-bg-surface-elevated: rgba(7, 46, 65, 0.72);
-  --ga-border-glass: rgba(78, 236, 224, 0.22);
+  --ga-bg-surface-glass: rgba(5, 38, 54, 0.92);
+  --ga-bg-surface-elevated: rgba(7, 46, 65, 0.88);
+  --ga-bg-input: #021722;
+  --ga-bg-input-focus: #031d2b;
+  --ga-border-glass: rgba(78, 236, 224, 0.18);
+  --ga-border-card: rgba(255, 255, 255, 0.12);
   --ga-border-subtle: rgba(255, 255, 255, 0.1);
+
+  /* Selection */
+  --ga-selection-bg: rgba(54, 250, 230, 0.25);
+  --ga-selection-text: #36fae6;
 
   /* Brand & Accent Palette */
   --ga-cyan-bright: #36fae6;
   --ga-cyan-text: #4eece0;
   --ga-cyan-line: #43d6cc;
   --ga-teal-ribbon: #01908e;
-  --ga-teal-badge-bg: rgba(7, 74, 79, 0.62);
-  --ga-teal-badge-border: rgba(82, 238, 225, 0.28);
-  --ga-teal-badge-text: #95f6ee;
+  --ga-teal-badge-bg: rgba(7, 74, 79, 0.68);
+  --ga-teal-badge-border: rgba(82, 238, 225, 0.32);
+  --ga-teal-badge-text: #98f6ee;
 
   /* WhatsApp Emerald CTA */
   --ga-green-cta-from: #16c47c;
@@ -31,26 +40,81 @@
   --ga-text-secondary: #d7e6ec;
   --ga-text-muted: #b6cdd6;
 
-  /* Service Card Themes */
-  --ga-card-social-bg: #051c2a;
-  --ga-card-social-border: rgba(65, 198, 192, 0.42);
-  --ga-card-social-link: #56ece3;
+  /* Service Card & Pillar Themes */
+  --ga-theme-social-link: #56ece3;
+  --ga-theme-social-border: rgba(65, 198, 192, 0.45);
 
-  --ga-card-web-bg: #0e192d;
-  --ga-card-web-border: rgba(114, 112, 240, 0.45);
-  --ga-card-web-link: #64f0e8;
+  --ga-theme-web-link: #9b94ff;
+  --ga-theme-web-cyan-link: #64f0e8;
+  --ga-theme-web-border: rgba(116, 114, 240, 0.48);
 
-  --ga-card-growth-bg: #201c17;
-  --ga-card-growth-border: rgba(218, 174, 96, 0.48);
-  --ga-card-growth-link: #f8d477;
+  --ga-theme-growth-link: #f8d477;
+  --ga-theme-growth-border: rgba(218, 174, 96, 0.5);
 
   /* Approach Section */
   --ga-step-circle-from: #095f78;
   --ga-step-circle-to: #033d52;
   --ga-step-circle-border: rgba(102, 240, 238, 0.25);
+  --ga-step-circle-shadow: rgba(15, 166, 186, 0.24);
   --ga-step-icon: #7ef9f6;
 
-  /* Radii & Spacing */
+  /* Radii */
   --ga-radius-card: 22px;
   --ga-radius-pill: 9999px;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Core Canvas & Surfaces */
+  --ga-bg-canvas: #f4f9fb;
+  --ga-bg-canvas-mid: #edf5f8;
+  --ga-bg-canvas-bottom: #e5f1f5;
+  --ga-bg-footer: #e8f1f5;
+  --ga-bg-surface-glass: #ffffff;
+  --ga-bg-surface-elevated: #f8fbfd;
+  --ga-bg-input: #ffffff;
+  --ga-bg-input-focus: #ffffff;
+  --ga-border-glass: rgba(11, 66, 86, 0.13);
+  --ga-border-card: rgba(11, 66, 86, 0.13);
+  --ga-border-subtle: rgba(11, 66, 86, 0.1);
+
+  /* Selection */
+  --ga-selection-bg: rgba(6, 148, 138, 0.18);
+  --ga-selection-text: #046860;
+
+  /* Brand & Accent Palette */
+  --ga-cyan-bright: #06948a;
+  --ga-cyan-text: #057d74;
+  --ga-cyan-line: #0b9e93;
+  --ga-teal-ribbon: #0d9488;
+  --ga-teal-badge-bg: #e5f7f5;
+  --ga-teal-badge-border: rgba(6, 148, 138, 0.28);
+  --ga-teal-badge-text: #056d65;
+
+  /* WhatsApp Emerald CTA */
+  --ga-green-cta-shadow: rgba(14, 168, 102, 0.32);
+
+  /* Typography */
+  --ga-text-primary: #082433;
+  --ga-text-secondary: #335364;
+  --ga-text-muted: #527282;
+
+  /* Service Card & Pillar Themes */
+  --ga-theme-social-link: #047e75;
+  --ga-theme-social-border: rgba(6, 148, 138, 0.32);
+
+  --ga-theme-web-link: #4f46e5;
+  --ga-theme-web-cyan-link: #4f46e5;
+  --ga-theme-web-border: rgba(79, 70, 229, 0.3);
+
+  --ga-theme-growth-link: #b4690e;
+  --ga-theme-growth-border: rgba(180, 105, 14, 0.34);
+
+  /* Approach Section */
+  --ga-step-circle-from: #e9faf8;
+  --ga-step-circle-to: #d2f1ee;
+  --ga-step-circle-border: rgba(6, 148, 138, 0.32);
+  --ga-step-circle-shadow: rgba(6, 148, 138, 0.14);
+  --ga-step-icon: #057d74;
 }
